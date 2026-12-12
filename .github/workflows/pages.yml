@@ -29,6 +29,9 @@ jobs:
           node --check viewer-region3d.js
           node --check lidar.js
           node --check research.js
+          node --check home.js
+          node --check sw.js
+          python -m py_compile scripts/build_offline.py
           python -m py_compile scripts/build_research.py
           python -m py_compile scripts/build_lidar.py scripts/build_region_relief.py
           python -m py_compile scripts/build_region.py
@@ -37,7 +40,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html 3d.html region.html region3d.html lidar.html lidar.js research.html research.js sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
+          cp home.html home.js manifest.webmanifest index.html 3d.html region.html region3d.html lidar.html lidar.js research.html research.js sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
@@ -145,6 +148,8 @@ jobs:
         run: |
           test -f data/laz-catalog/manifest.json || python scripts/catalog_laz.py
           python scripts/build_lidar.py
+      - name: Build offline package inventory and PWA icons
+        run: python scripts/build_offline.py
       - name: Install browser smoke-test runner
         run: |
           npm install --no-save playwright
@@ -160,6 +165,7 @@ jobs:
           node tests/region3d-smoke.cjs
           node tests/lidar-smoke.cjs
           node tests/research-smoke.cjs
+          node tests/offline-smoke.cjs
       - name: Upload browser screenshot
         if: always()
         uses: actions/upload-artifact@v4

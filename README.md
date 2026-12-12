@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.9
+# Denkmal Geo Explorer v1.0
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -70,3 +70,7 @@ Drei ausgewählte amtlich gelistete LAZ-Kacheln (Kirchende, Gedern, Westende); t
 
 ## v0.9 Historischer Quellenatlas
 12 redaktionelle Starteinträge, davon drei belegte Referenzpunkte (Dorfkirche, Haus Kallenberg, Haus Ende); übrige Einträge bewusst ohne Punkt. Historische Quellenhinweise, Lageunsicherheit und Forschungshypothesen getrennt; Archivlaufzeiten nicht als Betriebsjahre auslegen. Quellenregister, Filter, lokale private Beobachtungen (JSON-Import/-Export), WGS84-GeoJSON der lokalisierten Referenzen, 2D-/3D-Links. Quellenprüfung: einzelne Webangebote nur über indexierte Textausschnitte erreichbar; Archivfindmittel textlich zugänglich, PDF-Seitenbild nicht abrufbar. Kein vollständiges Bergbaukataster, keine neu verifizierten Grubenrisse, keine automatische Fundstellenerkennung.
+
+
+## v1.0 – gemeinsames Forschungsportal
+Startseite: home.html (bisherige index.html bleibt als Detailatlas kompatibel). Installierbare PWA mit Manifest und PNG-Icons; Installation hängt vom Browser ab. Offline-Pakete für Regionalübersicht, Pilotgebiet, LiDAR-Stichproben und 15 wählbare Detailblöcke; Größen und SHA-256 werden aus den tatsächlichen Build-Dateien erzeugt. Download wird erst nach vollständiger Prüfung als gespeichert markiert. Regionalpaket enthält 5-m-DGM, Luftbilder, historische Karte und Regionalrelief. Zusätzliche Detailblöcke liefern je vier DGM1- und je zwei Reliefmaßstäbe. Nachbarblöcke können an Kachelgrenzen erforderlich sein. Regionales NW/NO-Live-WMS benötigt Internet; lokal verfügbare Mehrfachschummerung bleibt auswählbar. Kein Voll-Offline-Zugriff auf externe Archive oder Original-LAZ-Dateien. Lokale Forschungsregister bleiben erhalten; Gesamtsicherung als JSON. Browserdaten können gelöscht werden. Neuer CI-Test schaltet die Netzwerkverbindung im Browser nach Paketdownload ab und prüft 2D/3D/Quellenatlas. Physischer Android-Test und tatsächliche Installationsprüfung offen.
