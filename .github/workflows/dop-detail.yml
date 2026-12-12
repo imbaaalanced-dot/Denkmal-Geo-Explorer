@@ -1,0 +1,26 @@
+name: Download detailed aerial imagery
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/download_dop_detail.py
+      - .github/workflows/dop-detail.yml
+permissions:
+  contents: read
+jobs:
+  dop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python scripts/download_dop_detail.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kirchende-dop-detail
+          path: data/dop-detail/
+          if-no-files-found: warn
