@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.2
+# Denkmal Geo Explorer v0.3
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -33,3 +33,11 @@ GitHub Pages über GitHub Actions (Settings → Pages → Source: GitHub Actions
 
 ## v0.2 Kartenlabor
 Wischvergleich, Strecken- und Polygonflächenmessung in UTM, Kategorien, Quellenstatus, Bearbeitung und JSON-Import/Export. Service Worker speichert maximal 12 besuchte WMS-Bilder; kein vollständiger Offline-Atlas. Die DGM1-Pipeline hat vier Kacheln erfolgreich validiert ([Artefakt](https://github.com/imbaaalanced-dot/Denkmal-Geo-Explorer/actions/runs/48909853187/artifacts/16588406711)). Gemeldete Höhenextreme 112.98–255.51 m. Noch keine Höhenprofile in der Browseransicht. Tests: `node --test tests/atlas.test.cjs`. Geodatenquelle: https://www.wcs.nrw.de/geobasis/wcs_nw_dgm.
+
+## v0.3 Geländelabor
+- DGM1: 2.000 × 2.000 Rasterzellen, 1 m Pixel, uint16 little-endian mit Höhenoffset und 0,01 m Quantisierung (keine Aussage zur absoluten Messgenauigkeit), SHA-256-Prüfung.
+- Höhenfarben, Hangneigung aus zentralen Differenzen, gerasterte 5-m-Höhenlinien als Vergleichsebene.
+- Höhenabfrage, frei gezeichnete Höhenprofile, Stichprobenabstand etwa 5 m, Auf-/Abstieg, maximales Stichprobengefälle und CSV-Export.
+- Der Pages-Build übernimmt die validierten vier GeoTIFFs, prüft deren Hashes, Georeferenzierung und Abdeckung. Bei abgelaufenem Artefakt erneuter WCS-Abruf. Keine unbestätigten historischen Fundstellen.
+- Offline-App-Shell und begrenzte WMS-Zwischenspeicherung; das DGM1 benötigt aktuell Netzwerk beim Laden. Kein vollständiger Offline-Atlas. Keine automatische Wegsuche; Höhenwerte bilden das Gelände ohne Gebäude und Vegetation ab.
+- Tests: `node --test tests/*.test.cjs`.
