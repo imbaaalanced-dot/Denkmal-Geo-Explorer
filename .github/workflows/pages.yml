@@ -26,13 +26,14 @@ jobs:
           node --check terrain3d.js
           node --check viewer3d.js
           node --check region.js
+          node --check viewer-region3d.js
           python -m py_compile scripts/build_region.py
           node --test tests/*.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html 3d.html region.html sw.js terrain.js terrain3d.js viewer3d.js region.js site/
+          cp index.html 3d.html region.html region3d.html sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
@@ -87,11 +88,23 @@ jobs:
         uses: actions/cache@v4
         with:
           path: site/region
-          key: ende-region-v1-${{ hashFiles('scripts/build_region.py') }}
+          key: ende-region-v2-${{ hashFiles('scripts/build_region.py') }}
       - name: Build regional elevation overview
         if: steps.region-cache.outputs.cache-hit != 'true' || hashFiles('site/region/manifest.json') == ''
-        continue-on-error: true
         run: python scripts/build_region.py
+      - name: Cache regional aerial imagery
+        id: region-textures
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/region/air
+            site/region/dop-overview.jpg
+            site/region/historic.jpg
+            site/region/textures.json
+          key: ende-air-v1-${{ hashFiles('scripts/build_region_textures.py') }}
+      - name: Build regional textures
+        if: steps.region-textures.outputs.cache-hit != 'true' || hashFiles('site/region/textures.json') == ''
+        run: python scripts/build_region_textures.py
       - name: Install browser smoke-test runner
         run: |
           npm install --no-save playwright
@@ -104,6 +117,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/3d.html >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
           node tests/region-smoke.cjs
+          node tests/region3d-smoke.cjs
       - name: Upload browser screenshot
         if: always()
         uses: actions/upload-artifact@v4

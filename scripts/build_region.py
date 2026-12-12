@@ -32,17 +32,37 @@ def block(i,j):
                 v,rec=source(w+a*1000,s+b*1000,1000)
                 z[(1-b)*1000:(2-b)*1000,a*1000:(a+1)*1000]=v
                 records.append(rec)
+    # Retain exact 1-m source cells in individually verified, bounded browser tiles.
+    tiles=[]
+    for a in range(2):
+        for b in range(2):
+            part=z[(1-b)*1000:(2-b)*1000,a*1000:(a+1)*1000]
+            good=np.isfinite(part)
+            assert good.mean()>.99
+            off=int(np.floor(np.nanmin(part)))
+            q=np.full(part.shape,65535,dtype="<u2")
+            vals=np.rint((part[good]-off)*100)
+            assert vals.min()>=0 and vals.max()<65535
+            q[good]=vals.astype("<u2")
+            name=f"detail/dgm_{i*2+a}_{j*2+b}.bin"
+            path=OUT/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(q.tobytes())
+            west,south=w+a*1000,s+b*1000
+            tiles.append({"file":name,"bbox":[west,south,west+1000,south+1000],"width":1000,"height":1000,"pixel_m":1,"offset_m":off,"scale_m":.01,"nodata":65535,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()})
     reduced=np.nanmean(z.reshape(400,5,400,5),axis=(1,3))
     print("Regional block",i,j,"valid",int(np.isfinite(reduced).sum()),flush=True)
-    return i,j,reduced,records
+    return i,j,reduced,records,tiles
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     grid=np.full((1200,2000),np.nan,np.float32)
     records=[]
+    detail=[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        for i,j,z,recs in pool.map(lambda p:block(*p),[(i,j) for i in range(5) for j in range(3)]):
+        for i,j,z,recs,tiles in pool.map(lambda p:block(*p),[(i,j) for i in range(5) for j in range(3)]):
             grid[(2-j)*400:(3-j)*400,i*400:(i+1)*400]=z
             records.extend(recs)
+            detail.extend(tiles)
     valid=np.isfinite(grid)
     assert valid.mean()>.99
     lo,hi=float(np.nanmin(grid)),float(np.nanmax(grid))
@@ -60,6 +80,8 @@ def main():
     dy,dx=np.gradient(grid,5)
     paint(np.degrees(np.arctan(np.hypot(dx,dy))),0,60,[[48,94,74],[213,200,112],[220,130,66],[144,44,55]],"slope")
     meta={"bbox":BBOX,"crs":"EPSG:25832","width":2000,"height":1200,"pixel_m":5,"source_pixel_m":1,"encoding":"uint16-le","offset_m":offset,"scale_m":.01,"nodata":65535,"valid_cells":int(valid.sum()),"min_m":lo,"max_m":hi,"sha256":hashlib.sha256((OUT/"height.bin").read_bytes()).hexdigest(),"method":"5 x 5 source cells averaged, no interpolation","tiles":records,"source":"Geobasis NRW DGM1"}
+    assert len(detail)==60 and len({t["file"] for t in detail})==60
+    meta["detail_tiles"]=sorted(detail,key=lambda t:t["file"])
     (OUT/"manifest.json").write_text(json.dumps(meta,indent=2))
     print("Regional DGM verified",lo,hi,meta["valid_cells"],"cells")
 if __name__=="__main__":

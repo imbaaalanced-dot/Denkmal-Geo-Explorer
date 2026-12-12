@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.6
+# Denkmal Geo Explorer v0.7
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -58,3 +58,7 @@ WebGL-Ansicht mit 65², 129² oder 193² Geländestützpunkten (max. 73.728 Drei
 
 ## v0.6 – Regionalatlas Ende
 60 km² (10 × 6 km), EPSG:25832 BBOX 384000,5694000,394000,5700000. Kirchende, Westende, Ostende, Gedern (auch Witten), Ahlenberg. Rechteckiger Forschungsrahmen, keine historische Grenze. Regionale WMS-Karten, Zoom, Vergleich, Ortsnavigation, separate lokale Fundstellen, Profil und CSV. DGM-Übersicht 5 m als Mittel aus 1-m-WCS-Zellen (15 2-km-Blöcke, Fallback 1-km-Teilblöcke); Build prüft CRS, Bounds, Raster, Abdeckung, Hashes. Bei Datenabruf-Fehler bleibt der WMS-Atlas verfügbar. Pilotgebiet und 3D bleiben unverändert. LAZ und regionaler 1-m-3D-Atlas folgen separat. Ortskoordinaten: https://mapcarta.com/de/18189924 ; https://mapcarta.com/de/18059236 ; https://mapcarta.com/de/17966750 ; https://www.british1.co.uk/maps/germany/nordrhein-westfalen/ennepe-ruhr-kreis/Ahlenberg-Ennepe-Ruhr-Kreis-Germany-map.html .
+
+
+## v0.7 Regionales 3D-Geländelabor
+10 × 6 km rechteckige WebGL-Gesamtansicht; maßstäbliche Rechteckgeometrie, Ortsnavigation, historische Textur und Luftbild. 5-m-Übersicht, 60 separate 1-km²-DGM1-Dateien mit Hashprüfung; Ausschnitte ≤ 1 km laden höchstens vier Detailkacheln, Cache maximal sechs. 15 regionale 2-km-Luftbildkacheln mit 1-m-Ausgabepixeln; historische Übersicht 5 m Ausgabe. Pilotgebiet bleibt separat mit 20-cm-Ausgabepixeln und Reliefanalyse. Browser-Mesh 65²–193² Stützpunkte, keine garantierte native 1-m-Meshauflösung. LAZ-Katalog: 60 amtlich gelistete Dateien, LAS-Header/Punktdaten offen. Kein vollständiger Offline-Atlas. Browserprüfungen in CI; echter Android-GPU-Test offen.
