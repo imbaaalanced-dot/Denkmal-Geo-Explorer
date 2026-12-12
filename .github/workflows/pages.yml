@@ -80,6 +80,24 @@ jobs:
         run: python scripts/download_wms.py --out data/wms --pixels 1000
       - name: Validate and build 3D textures
         run: python scripts/build_textures.py
+      - name: Install browser smoke-test runner
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+      - name: Mobile viewport WebGL smoke test
+        run: |
+          python -m http.server 8765 --directory site > /tmp/geo-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/3d.html >/dev/null && break; sleep 1; done
+          node tests/browser-smoke.cjs
+      - name: Upload browser screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-3d-smoke
+          path: browser-results/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
