@@ -1,0 +1,298 @@
+{
+  "version": "0.9",
+  "checked": "2026-12-12",
+  "crs": "EPSG:4326",
+  "bboxUTM": [
+    384000,
+    5694000,
+    394000,
+    5700000
+  ],
+  "records": [
+    {
+      "id": "kirche",
+      "name": "Dorfkirche Kirchende",
+      "category": "Bauwerk",
+      "area": "Kirchende",
+      "status": "belegt",
+      "period": "1759",
+      "from": 1759,
+      "to": 1759,
+      "yearKind": "Einweihung des heutigen Kirchenbaus",
+      "coords": [
+        7.423056,
+        51.419028
+      ],
+      "accuracy": "Orientierungspunkt am Gebäude",
+      "description": "Der heutige Kirchenbau wurde 1759 eingeweiht. Der Turm stammt vom Vorgängerbau.",
+      "sources": [
+        {
+          "title": "Initiative Offene Kirchen · Dorfkirche Kirchende",
+          "url": "https://www.offene-kirchen.info/offene-kirchen/herdecke-dorfkirche-zu-kirchende/",
+          "type": "Kirchliche Beschreibung",
+          "locator": "Kirchender Dorfweg 42; Baugeschichte"
+        },
+        {
+          "title": "Kirchengalerie · Kartenposition",
+          "url": "https://www.kirchen-galerie.de/de/?m=kirche&p=14370",
+          "type": "Kartenreferenz",
+          "locator": "Kirchenstandort, aus Pilotgebiet übernommen"
+        }
+      ],
+      "next": "Als Referenzpunkt für den Vergleich der historischen Karten verwenden."
+    },
+    {
+      "id": "kallenberg",
+      "name": "Haus Kallenberg / Callenberg",
+      "category": "Bauwerk",
+      "area": "Kirchende",
+      "status": "belegt",
+      "period": "Historischer Gutshof; heutiges Herrenhaus",
+      "coords": [
+        7.4243333333,
+        51.4154166667
+      ],
+      "accuracy": "Gebäudeposition aus Sekundärquelle; nicht Burgstandort",
+      "description": "Gut und Herrenhaus mit historischem Landschaftspark. KuLaDig beschreibt auch den ehemaligen Burgstandort östlich des Hauses. Die Markierung bezeichnet nur das heutige Herrenhaus.",
+      "sources": [
+        {
+          "title": "LVR/LWL · KuLaDig, Kulturlandschaftsbereich 374",
+          "url": "https://www.kuladig.de/Objektansicht/O-89758-20140406-108",
+          "type": "Fachbeitrag",
+          "locator": "Haus Kallenberg in Kirchende"
+        },
+        {
+          "title": "Haus Kallenberg · Koordinaten",
+          "url": "https://de.wikipedia.org/wiki/Haus_Kallenberg",
+          "type": "Sekundärquelle",
+          "locator": "51°24′55,5″ N / 7°25′27,6″ O"
+        }
+      ],
+      "next": "Historische Hoflage, Park und Burgstandort getrennt anhand von Originalkarten untersuchen."
+    },
+    {
+      "id": "haus-ende",
+      "name": "Haus Ende",
+      "category": "Bauwerk",
+      "area": "Ostende",
+      "status": "belegt",
+      "period": "Um 1911",
+      "from": 1911,
+      "to": 1911,
+      "yearKind": "Ungefähres Baujahr",
+      "coords": [
+        7.44477,
+        51.42425
+      ],
+      "accuracy": "KuLaDig-Referenzpunkt des Kulturlandschaftsbereichs, kein vermessener Gebäudeumriss",
+      "description": "Historische Industriellenvilla mit Park. Die Baugeschichte wird um 1911 datiert. Der Punkt ist die veröffentlichte Referenzposition des Kulturlandschaftsbereichs.",
+      "sources": [
+        {
+          "title": "LVR/LWL · KuLaDig, Kulturlandschaftsbereich 375",
+          "url": "https://www.kuladig.de/Objektansicht/O-89757-20140406-107",
+          "type": "Fachbeitrag",
+          "locator": "WGS84 51,42425 / 7,44477"
+        },
+        {
+          "title": "Haus Ende · Baugeschichte",
+          "url": "https://de.wikipedia.org/wiki/Haus_Ende",
+          "type": "Sekundärquelle",
+          "locator": "Bau um 1911"
+        }
+      ],
+      "next": "Park und Bebauung mit späteren Karten vergleichen."
+    },
+    {
+      "id": "mallinckrodt",
+      "name": "Haus Mallinckrodt",
+      "category": "Bauwerk",
+      "area": "Gedern / Herdecke",
+      "status": "belegt",
+      "period": "Historischer Burg- und Gutshofstandort",
+      "coords": null,
+      "accuracy": "Noch keine verifizierte Objektkoordinate in diesem Register",
+      "description": "KuLaDig beschreibt den Gutshof am Standort einer früheren Höhenburg. Die genaue Geometrie wurde hier noch nicht übernommen.",
+      "sources": [
+        {
+          "title": "LVR/LWL · KuLaDig, Kulturlandschaftsbereich 378",
+          "url": "https://www.kuladig.de/Objektansicht/O-89760-20140406-110",
+          "type": "Fachbeitrag",
+          "locator": "Herdecke / Haus Mallinckrodt"
+        }
+      ],
+      "next": "Amtliche Objektgeometrie beschaffen."
+    },
+    {
+      "id": "hortensia",
+      "name": "Zeche Hortensia",
+      "category": "Bergbau",
+      "area": "Herdecke-Ende",
+      "status": "lage-offen",
+      "period": "1836–1935",
+      "from": 1836,
+      "to": 1935,
+      "yearKind": "Laufzeit des Berggrundbuch-Eintrags, keine Betriebszeit",
+      "coords": null,
+      "accuracy": "Nur Ortsbezeichnung Herdecke, H.-Ende im Findmittel",
+      "description": "Das Findmittel der preußischen Bergverwaltung führt Hortensia als Steinkohlenzeche. Die angegebene Laufzeit betrifft die Archivalie; Förderbeginn, Abbau und Stollenstandort sind nicht nachgewiesen.",
+      "sources": [
+        {
+          "title": "Landesarchiv NRW · Preußische Berg-, Hütten- und Salinenverwaltung 1763–1865",
+          "url": "https://www.archive.nrw.de/sites/default/files/media/files/PreussischeBergHuettenSalinenverwaltung.pdf#page=115",
+          "type": "Archivfindmittel",
+          "locator": "Berggrundbuch Hagen; Eintrag Hortensia, Lage Herdecke, H.-Ende; Laufzeit 1836–1935"
+        }
+      ],
+      "next": "Berggrundbuch und zugehörige Grubenrisse bestellen; Lage erst nach Prüfung kartieren."
+    },
+    {
+      "id": "herdeckerbach",
+      "name": "Zeche Herdeckerbach",
+      "category": "Bergbau",
+      "area": "Herdecke",
+      "status": "lage-offen",
+      "period": "1859–1935",
+      "from": 1859,
+      "to": 1935,
+      "yearKind": "Laufzeit des Berggrundbuch-Eintrags, keine Betriebszeit",
+      "coords": null,
+      "accuracy": "Nur Herdecke im Findmittel; Zuordnung zum Untersuchungsgebiet offen",
+      "description": "Eintrag als Steinkohlenzeche. Der Name allein belegt keinen Standort am gleichnamigen Bach.",
+      "sources": [
+        {
+          "title": "Landesarchiv NRW · Berggrundbücher",
+          "url": "https://www.archive.nrw.de/sites/default/files/media/files/PreussischeBergHuettenSalinenverwaltung.pdf#page=115",
+          "type": "Archivfindmittel",
+          "locator": "Herdeckerbach; Herdecke; 1859–1935"
+        }
+      ],
+      "next": "Grubenfeld und Ortszuordnung anhand der Akten prüfen."
+    },
+    {
+      "id": "emanuel",
+      "name": "Zeche Vereinigte Emanuel",
+      "category": "Bergbau",
+      "area": "Gedern / Witten",
+      "status": "lage-offen",
+      "period": "Historischer Steinkohlenbergbau",
+      "coords": null,
+      "accuracy": "Sekundärquelle nennt Gedern, Schwarze Siepen und Kohlensiepen",
+      "description": "Sekundärliteratur nennt ein Steinkohlenbergwerk im Wittener Ortsteil Gedern. Einzelne Anlagen, Mundlöcher und Grubenfelder bleiben unkartiert.",
+      "sources": [
+        {
+          "title": "Zeche Vereinigte Emanuel",
+          "url": "https://de.wikipedia.org/wiki/Zeche_Vereinigte_Emanuel",
+          "type": "Sekundärquelle",
+          "locator": "Ortsangabe Gedern"
+        }
+      ],
+      "next": "Originale Bergbaukarten und Archivsignaturen ermitteln."
+    },
+    {
+      "id": "eulalia",
+      "name": "Vereinigte Eulalia – Sucharbeiten",
+      "category": "Bergbau",
+      "area": "Voßkuhle / Gederner Straße",
+      "status": "lage-offen",
+      "period": "1914",
+      "from": 1914,
+      "to": 1914,
+      "yearKind": "Berichtetes Jahr der Sucharbeiten",
+      "coords": null,
+      "accuracy": "Straßen-/Ortsangabe, kein vermessener Standort",
+      "description": "Eine Sekundärquelle berichtet von erneuten Sucharbeiten an der Gederner Straße in Herdecke-Voßkuhle. Kein konkreter Stollenstandort daraus ableitbar.",
+      "sources": [
+        {
+          "title": "Zeche Vereinigte Eulalia",
+          "url": "https://de.wikipedia.org/wiki/Zeche_Vereinigte_Eulalia",
+          "type": "Sekundärquelle",
+          "locator": "Sucharbeiten April 1914"
+        }
+      ],
+      "next": "Sucharbeiten von tatsächlichen Abbauen unterscheiden; Archivakten prüfen."
+    },
+    {
+      "id": "muehlsteinskuhle",
+      "name": "Mühlsteinskuhle",
+      "category": "Steinbruch",
+      "area": "Herdecke / Ender Tal",
+      "status": "lage-offen",
+      "period": "Historischer Sandsteinabbau",
+      "coords": null,
+      "accuracy": "Heutiger Straßenname ist keine verifizierte Abbaugrenze",
+      "description": "Eine lokale Wanderbeschreibung führt den Namen auf einen ehemaligen Steinbruch zur Mühlsteinherstellung zurück. Abbaufläche und Zeitraum sind noch nicht nachgewiesen.",
+      "sources": [
+        {
+          "title": "GPS Wanderatlas · H6 Waldgebiete",
+          "url": "https://www.ich-geh-wandern.de/h6-22-kilometer-rundweg-waldgebiete",
+          "type": "Sekundärquelle",
+          "locator": "Abschnitt Mühlsteinskuhle / Ladestraße"
+        }
+      ],
+      "next": "Historische Flurkarten und Steinbruchunterlagen vergleichen."
+    },
+    {
+      "id": "ender-fussweg",
+      "name": "Historischer Fußweg Ende–Herdecke",
+      "category": "Historischer Weg",
+      "area": "Ender Tal",
+      "status": "lage-offen",
+      "period": "1824",
+      "from": 1824,
+      "to": 1824,
+      "yearKind": "Berichtete Kartennennung",
+      "coords": null,
+      "accuracy": "Verlauf nicht digitalisiert",
+      "description": "Eine Wanderbeschreibung verweist auf einen im Urkataster von 1824 eingezeichneten Fußweg zwischen Ende und Herdecke. Die Originalkarte wurde für diesen Eintrag noch nicht geprüft.",
+      "sources": [
+        {
+          "title": "GPS Wanderatlas · H6 Waldgebiete",
+          "url": "https://www.ich-geh-wandern.de/h6-22-kilometer-rundweg-waldgebiete",
+          "type": "Sekundärquelle",
+          "locator": "Hinweis auf Urkataster 1824"
+        }
+      ],
+      "next": "Originalkataster beschaffen, Passpunkte setzen und Verlauf mit Unsicherheitskorridor erfassen."
+    },
+    {
+      "id": "ender-muehlenbach",
+      "name": "Ender Mühlenbach – Mühlenstandorte",
+      "category": "Mühle / Wasser",
+      "area": "Kirchende",
+      "status": "hypothese",
+      "period": "Zeitraum offen",
+      "coords": null,
+      "accuracy": "Forschungsfrage ohne belegten Mühlenstandort",
+      "description": "Der Bach ist als räumlicher Ausgangspunkt interessant. Eine konkrete historische Mühle, ein Teich oder eine Ölmühle wird hier nicht behauptet.",
+      "sources": [
+        {
+          "title": "Haus Kallenberg",
+          "url": "https://de.wikipedia.org/wiki/Haus_Kallenberg",
+          "type": "Kontextquelle",
+          "locator": "Erwähnung des Ender Mühlenbachs"
+        }
+      ],
+      "next": "Historische Gewässer, Mühlengräben und Mühlenakten unabhängig prüfen."
+    },
+    {
+      "id": "hohlwege",
+      "name": "Hohlwege und alte Trassen in Ende",
+      "category": "Historischer Weg",
+      "area": "Gesamtes Ende",
+      "status": "hypothese",
+      "period": "Zeitraum offen",
+      "coords": null,
+      "accuracy": "Keine konkrete Fundstelle festgelegt",
+      "description": "Reliefanomalien können Hinweise auf alte Wege liefern, aber auch natürliche Erosion oder moderne Eingriffe darstellen.",
+      "sources": [
+        {
+          "title": "Geobasis NRW · DGM1",
+          "url": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/",
+          "type": "Geodaten-Grundlage",
+          "locator": "Geländeraster, kein historischer Nachweis"
+        }
+      ],
+      "next": "Kartenvergleich, Profil und historische Belege für jede Beobachtung dokumentieren."
+    }
+  ]
+}

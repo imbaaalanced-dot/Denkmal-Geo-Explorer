@@ -28,6 +28,8 @@ jobs:
           node --check region.js
           node --check viewer-region3d.js
           node --check lidar.js
+          node --check research.js
+          python -m py_compile scripts/build_research.py
           python -m py_compile scripts/build_lidar.py scripts/build_region_relief.py
           python -m py_compile scripts/build_region.py
           node --test tests/*.test.cjs
@@ -35,12 +37,14 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html 3d.html region.html region3d.html lidar.html lidar.js sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
+          cp index.html 3d.html region.html region3d.html lidar.html lidar.js research.html research.js sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install rasterio numpy pillow scipy 'laspy[lazrs]' pyproj
+      - name: Validate historical research catalog
+        run: python scripts/build_research.py
       - name: Retrieve verified DGM1 artifact
         id: dgm
         continue-on-error: true
@@ -155,6 +159,7 @@ jobs:
           node tests/region-smoke.cjs
           node tests/region3d-smoke.cjs
           node tests/lidar-smoke.cjs
+          node tests/research-smoke.cjs
       - name: Upload browser screenshot
         if: always()
         uses: actions/upload-artifact@v4

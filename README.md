@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.8
+# Denkmal Geo Explorer v0.9
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -66,3 +66,7 @@ WebGL-Ansicht mit 65², 129² oder 193² Geländestützpunkten (max. 73.728 Drei
 
 ## v0.8 LiDAR- und Bergbauforschungslabor
 Drei ausgewählte amtlich gelistete LAZ-Kacheln (Kirchende, Gedern, Westende); tatsächliche LAS-Punktströme werden vollständig gezählt und nach Originalklassen aufgeschlüsselt. Georeferenzierung über LAS-Header oder ausdrücklich nur Ausdehnungsprüfung bei fehlendem CRS. Maximal 120.000 tatsächlich gemessene Punkte je Browserstichprobe, systematisch ausgedünnt; Originaldatei verlinkt, kein vollständiger LAZ-Viewer. WebGL mit Klassenfilter, Höhenfärbung, Drehung und Zoom. Regionale 5-m-Reliefübersicht (Sigma 25/75 m), Mehrfachschummerung; 60 1-m-Reliefkacheln je Maßstab 5/15 m Sigma mit 64-m-Nachbarhalo. Detailrelief bis 1,25 km Kartenbreite. Befunde sind Hypothesen, keine automatisch identifizierten Bergbaustellen. Quelle Geobasis NRW, LAZ-Lizenz https://www.geoportal.de/info/ef0b51eb-31ea-49dd-a1c3-42e565c2b1a1 .
+
+
+## v0.9 Historischer Quellenatlas
+12 redaktionelle Starteinträge, davon drei belegte Referenzpunkte (Dorfkirche, Haus Kallenberg, Haus Ende); übrige Einträge bewusst ohne Punkt. Historische Quellenhinweise, Lageunsicherheit und Forschungshypothesen getrennt; Archivlaufzeiten nicht als Betriebsjahre auslegen. Quellenregister, Filter, lokale private Beobachtungen (JSON-Import/-Export), WGS84-GeoJSON der lokalisierten Referenzen, 2D-/3D-Links. Quellenprüfung: einzelne Webangebote nur über indexierte Textausschnitte erreichbar; Archivfindmittel textlich zugänglich, PDF-Seitenbild nicht abrufbar. Kein vollständiges Bergbaukataster, keine neu verifizierten Grubenrisse, keine automatische Fundstellenerkennung.
