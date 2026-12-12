@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -22,13 +23,31 @@ jobs:
         run: |
           python -c "from pathlib import Path; s=Path('index.html').read_text(); Path('/tmp/explorer.js').write_text(s.split('<script>')[1].split('</script>')[0])"
           node --check /tmp/explorer.js
-          node --test tests/atlas.test.cjs
+          node --test tests/*.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html sw.js site/
+          cp index.html sw.js terrain.js site/
           touch site/.nojekyll
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install rasterio numpy pillow
+      - name: Retrieve verified DGM1 artifact
+        id: dgm
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: kirchende-dgm1
+          path: data/dgm
+          run-id: 48909853187
+          github-token: ${{ github.token }}
+      - name: Refresh DGM1 if artifact unavailable
+        if: steps.dgm.outcome != 'success'
+        run: python scripts/download_dgm.py
+      - name: Build and verify terrain data
+        run: python scripts/build_terrain.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
