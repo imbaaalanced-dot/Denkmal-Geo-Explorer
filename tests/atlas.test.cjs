@@ -1,0 +1,15 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8');
+const js=html.split('<script>')[1].split('</script>')[0];
+const context={};
+vm.createContext(context);
+const start=js.indexOf('function measureMetrics('), end=js.indexOf('function drawMeasure(',start);
+vm.runInContext(js.slice(start,end),context);
+test('3-4-5 distance',()=>assert.equal(context.measureMetrics([[390000,5697000],[390003,5697004]]).length,5));
+test('UTM square area avoids precision loss',()=>assert.equal(context.measureMetrics([[390000,5697000],[390100,5697000],[390100,5697100],[390000,5697100]]).area,10000));
+test('less than three points has zero area',()=>assert.equal(context.measureMetrics([[0,0],[1,1]]).area,0));
+test('all fixed DOM references exist exactly once',()=>{let ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);for(let m of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);});
+test('scripts parse',()=>{new vm.Script(js);new vm.Script(fs.readFileSync('sw.js','utf8'));});
