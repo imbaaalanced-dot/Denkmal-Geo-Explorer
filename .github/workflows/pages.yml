@@ -22,11 +22,12 @@ jobs:
         run: |
           python -c "from pathlib import Path; s=Path('index.html').read_text(); Path('/tmp/explorer.js').write_text(s.split('<script>')[1].split('</script>')[0])"
           node --check /tmp/explorer.js
+          node --test tests/atlas.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html site/
+          cp index.html sw.js site/
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
