@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.1
+# Denkmal Geo Explorer v0.2
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -11,10 +11,10 @@ ETRS89 / UTM32N (EPSG:25832), Mittelpunkt 390349 / 5697604, gerundet aus 51.4190
 ## Quellenkatalog
 | Produkt | Zugang | Status |
 |---|---|---|
-| Uraufnahme 1836–1850 | https://www.wms.nrw.de/geobasis/wms_nw_uraufnahme | Dokumentierter Layer nw_uraufnahme_rw, Live-Test offen |
-| DOP | https://www.wms.nrw.de/geobasis/wms_nw_dop | Dokumentierter Layer nw_dop_rgb, lokale native Auflösung offen |
+| Uraufnahme 1836–1850 | https://www.wms.nrw.de/geobasis/wms_nw_uraufnahme | Dokumentierter Layer nw_uraufnahme_rw, WMS-Abruf bestätigt am 12.12.2026 |
+| DOP | https://www.wms.nrw.de/geobasis/wms_nw_dop | Dokumentierter Layer nw_dop_rgb, WMS-Abruf bestätigt; lokale native Auflösung offen |
 | Schummerung NW/NO | https://www.wms.nrw.de/geobasis/wms_nw_dgm-schummerung | Dokumentierte Layer nw_dgm-schummerung_pan und nw_dgm-schummerung_pan_ne, Live-Test offen |
-| DGM1 GeoTIFF | https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/ | Kacheln und Abdeckung noch prüfen |
+| DGM1 GeoTIFF | https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/ | Vier 1-m-GeoTIFFs validiert über WCS am 12.12.2026; siehe Actions-Artefakt |
 | LAZ | https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/ | Kacheln und Abdeckung noch prüfen |
 
 Nachweise: [GovData Uraufnahme](https://www.govdata.de/suche/daten/preussische-kartenaufnahme-nw-1-25-000-uraufnahme-1836-1850), [Layerkatalog Uraufnahme](https://directory.spatineo.com/service/11581/), [map.nrw DOP](https://map.nrw/dokumentation/latest/), [Schummerung](https://directory.spatineo.com/service/17707/), [GovData LAZ](https://data.gov.de/suche/daten/3d-messdaten-nw775a5). Datenlizenz Deutschland – Zero 2.0 ist für Uraufnahme und Schummerung dokumentiert; produktbezogene Lizenzbedingungen vor Weiterverteilung prüfen. Kartenquellen: Geobasis NRW. WMS-Ausgabepixel sind nicht gleich native Auflösung.
@@ -30,3 +30,6 @@ Keine historische Fundstelle wird allein durch Geländeform als bestätigt einge
 
 ## Veröffentlichung
 GitHub Pages über GitHub Actions (Settings → Pages → Source: GitHub Actions). Workflow und Live-Dienstprüfung sind separat vom Quellcode-Commit zu verifizieren.
+
+## v0.2 Kartenlabor
+Wischvergleich, Strecken- und Polygonflächenmessung in UTM, Kategorien, Quellenstatus, Bearbeitung und JSON-Import/Export. Service Worker speichert maximal 12 besuchte WMS-Bilder; kein vollständiger Offline-Atlas. Die DGM1-Pipeline hat vier Kacheln erfolgreich validiert ([Artefakt](https://github.com/imbaaalanced-dot/Denkmal-Geo-Explorer/actions/runs/48909853187/artifacts/16588406711)). Gemeldete Höhenextreme 112.98–255.51 m. Noch keine Höhenprofile in der Browseransicht. Tests: `node --test tests/atlas.test.cjs`. Geodatenquelle: https://www.wcs.nrw.de/geobasis/wcs_nw_dgm.
