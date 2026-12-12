@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const T=require('../terrain.js');
+const m={bbox:[0,0,3,3],width:3,height:3,pixel_m:1,offset_m:100,scale_m:.01,nodata:65535};
+const grid=new Uint16Array([0,100,200,0,100,200,0,100,200]);
+test('north-up sample and edges',()=>{assert.equal(T.sample(grid,m,1.5,2.5),101);assert.equal(T.sample(grid,m,3,0),102);assert.equal(T.sample(grid,m,-.1,2),null);assert.equal(T.sample(grid,m,2,3.01),null);});
+test('nodata never becomes elevation',()=>assert.equal(T.sample(new Uint16Array([65535,...grid.slice(1)]),m,.5,2.5),null));
+test('one metre rise per metre is 45 degrees',()=>assert.equal(T.slope(grid,m,1.5,1.5),45));
+test('profile includes endpoints and exact cumulative segment length',()=>{let p=T.profile([[0,0],[3,4],[6,8]],(x,y)=>x,2);assert.equal(p[0].d,0);assert.equal(p.at(-1).d,10);assert.equal(p.at(-1).z,6);assert.equal(p.filter(v=>v.d===5).length,1);assert.equal(T.metrics(p).up,6);});
+test('missing samples are not bridged',()=>{let m=T.metrics([{d:0,z:100},{d:5,z:null},{d:10,z:200}]);assert.equal(m.up,0);assert.equal(m.missing,1);});
