@@ -27,18 +27,20 @@ jobs:
           node --check viewer3d.js
           node --check region.js
           node --check viewer-region3d.js
+          node --check lidar.js
+          python -m py_compile scripts/build_lidar.py scripts/build_region_relief.py
           python -m py_compile scripts/build_region.py
           node --test tests/*.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html 3d.html region.html region3d.html sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
+          cp index.html 3d.html region.html region3d.html lidar.html lidar.js sw.js terrain.js terrain3d.js viewer3d.js region.js viewer-region3d.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install rasterio numpy pillow scipy
+      - run: pip install rasterio numpy pillow scipy 'laspy[lazrs]' pyproj
       - name: Retrieve verified DGM1 artifact
         id: dgm
         continue-on-error: true
@@ -105,6 +107,40 @@ jobs:
       - name: Build regional textures
         if: steps.region-textures.outputs.cache-hit != 'true' || hashFiles('site/region/textures.json') == ''
         run: python scripts/build_region_textures.py
+      - name: Cache regional relief maps
+        id: regional-relief
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/region/relief
+            site/region/relief.json
+            site/region/relief25.png
+            site/region/relief75.png
+            site/region/multishade.png
+          key: ende-relief-v1-${{ hashFiles('scripts/build_region.py', 'scripts/build_region_relief.py','scripts/build_relief.py') }}
+      - name: Build regional archaeological relief
+        if: steps.regional-relief.outputs.cache-hit != 'true' || hashFiles('site/region/relief.json') == ''
+        run: python scripts/build_region_relief.py
+      - name: Cache LAZ samples
+        id: lidar-cache
+        uses: actions/cache@v4
+        with:
+          path: site/lidar
+          key: ende-lidar-v1-${{ hashFiles('scripts/build_lidar.py','scripts/catalog_laz.py') }}
+      - name: Retrieve LAZ catalog
+        if: steps.lidar-cache.outputs.cache-hit != 'true' || hashFiles('site/lidar/manifest.json') == ''
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ende-laz-catalog
+          path: data/laz-catalog
+          run-id: 48914334712
+          github-token: ${{ github.token }}
+      - name: Build verified LiDAR sample streams
+        if: steps.lidar-cache.outputs.cache-hit != 'true' || hashFiles('site/lidar/manifest.json') == ''
+        run: |
+          test -f data/laz-catalog/manifest.json || python scripts/catalog_laz.py
+          python scripts/build_lidar.py
       - name: Install browser smoke-test runner
         run: |
           npm install --no-save playwright
@@ -118,6 +154,7 @@ jobs:
           node tests/browser-smoke.cjs
           node tests/region-smoke.cjs
           node tests/region3d-smoke.cjs
+          node tests/lidar-smoke.cjs
       - name: Upload browser screenshot
         if: always()
         uses: actions/upload-artifact@v4
