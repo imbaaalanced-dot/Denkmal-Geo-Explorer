@@ -23,12 +23,14 @@ jobs:
         run: |
           python -c "from pathlib import Path; s=Path('index.html').read_text(); Path('/tmp/explorer.js').write_text(s.split('<script>')[1].split('</script>')[0])"
           node --check /tmp/explorer.js
+          node --check terrain3d.js
+          node --check viewer3d.js
           node --test tests/*.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html sw.js terrain.js site/
+          cp index.html 3d.html sw.js terrain.js terrain3d.js viewer3d.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
@@ -52,6 +54,32 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_relief.py'
       - name: Generate archaeological relief layers
         run: python scripts/build_relief.py
+      - name: Retrieve aerial texture tiles
+        id: dop
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: kirchende-dop-detail
+          path: data/dop-detail
+          run-id: 48911227094
+          github-token: ${{ github.token }}
+      - name: Refresh aerial textures if artifact unavailable
+        if: steps.dop.outcome != 'success'
+        run: python scripts/download_dop_detail.py
+      - name: Retrieve historical map texture
+        id: wms
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: kirchende-wms-preview
+          path: data/wms
+          run-id: 48909122677
+          github-token: ${{ github.token }}
+      - name: Refresh WMS textures if artifact unavailable
+        if: steps.wms.outcome != 'success'
+        run: python scripts/download_wms.py --out data/wms --pixels 1000
+      - name: Validate and build 3D textures
+        run: python scripts/build_textures.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

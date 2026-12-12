@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.4
+# Denkmal Geo Explorer v0.5
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -50,3 +50,7 @@ Wischvergleich, Strecken- und Polygonflächenmessung in UTM, Kategorien, Quellen
 - Forschungsansichten Hohlwege, Pingen, Steinbrüche, historische Wege. Geländeform allein belegt keine historische Nutzung.
 - Zoom bis 62,5 m Kartenbreite; Luftbild-Detailmodus fordert bis 2048 px bzw. 0,1 m Ausgabepixel an. Separate WMS-Pipeline erstellt 16 georeferenzierte 500-m-Kacheln mit 0,2 m Ausgabepixeln. Native örtliche DOP10/20-Quellauflösung und Bildflugdatum bleiben ungeprüft. Keine vollständige Offline-Integration der Kacheln.
 - Reliefprodukte werden aus amtlichen DGM1-Werten reproduzierbar gebaut; Metadaten, Hashes und synthetische Tests im Pages-Build. Geobasis NRW als Quelle.
+
+
+## v0.5 3D-Geländelabor
+WebGL-Ansicht mit 65², 129² oder 193² Geländestützpunkten (max. 73.728 Dreiecke), Zoom, Orbit, Ausschnittwechsel, dynamischer Beleuchtung, Höhenüberhöhung, historischer Überblendung und sechs weiteren Texturen. DGM1 bleibt 1 m; Mesh-Auflösung hängt vom Ausschnitt ab. Bei 500 m oder kleiner werden höchstens vier der verifizierten 20-cm-Ausgabekacheln verwendet, jeweils in eine 1024²-Textur zusammengesetzt. Größere Ansichten verwenden ein 2048²-Mosaik. Historische Textur ist das 1000²-WMS-Bild, nicht die ursprüngliche historische Landschaft. Keine Gebäude- oder Vegetationsmodelle, kein LAZ, kein vollständiger Offline-Atlas. Browser-/GPU-Praxistest erforderlich. Keine externe Bibliothek oder Anmeldung.

@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const T=require('../terrain3d.js');
+test('focus clamps to source bounds',()=>{let v=T.focus([0,0,2000,2000],-100,3000,500);assert.deepEqual(v.bbox,[0,1500,500,2000]);});
+test('flat mesh has upward normals, correct winding and UV',()=>{let v=T.focus([0,0,2000,2000],1000,1000,2000),m=T.mesh(v,()=>150,3);assert.equal(m.vertices.length,72);assert.equal(m.indices.length,24);assert.deepEqual([...m.indices.slice(0,6)],[0,3,1,1,3,4]);assert.deepEqual([...m.vertices.slice(0,8)],[-.5,0,-.5,-0,1,-0,0,0]);assert.equal(m.step,1000);});
+test('north-up sampling and slope',()=>{let v=T.focus([0,0,2000,2000],1000,1000,2000),m=T.mesh(v,(x,y)=>x/100,3);assert.ok(Math.abs(m.vertices[3]+.01)<1e-6);assert.ok(m.vertices[1]<m.vertices[17]);assert.equal(m.min,0);assert.equal(m.max,20);});
+test('missing samples remove triangles',()=>{let v=T.focus([0,0,2000,2000],1000,1000,2000),m=T.mesh(v,(x,y)=>x===0&&y===2000?null:100,3);assert.equal(m.count,8);assert.ok(![...m.indices].includes(0));assert.equal(m.indices.length,21);});
+test('largest configured mesh fits uint16',()=>{let v=T.focus([0,0,2000,2000],1000,1000,2000),m=T.mesh(v,()=>100,193);assert.equal(m.indices.length,192*192*6);assert.equal(m.vertices.length,193*193*8);});
+test('camera centers origin and projects a visible point',()=>{let m=T.camera(.5,.7,1.8,1.5),p=T.project(m,[0,0,0]);assert.ok(p&&Math.abs(p[0])<1e-6&&Math.abs(p[1])<1e-6&&p[2]>-1&&p[2]<1);});
+test('overlap excludes touching edges',()=>{assert.equal(T.overlap([0,0,1,1],[1,0,2,1]),null);assert.deepEqual(T.overlap([0,0,2,2],[1,1,3,3]),[1,1,2,2]);});
