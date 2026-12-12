@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.5
+# Denkmal Geo Explorer v0.6
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -54,3 +54,7 @@ Wischvergleich, Strecken- und Polygonflächenmessung in UTM, Kategorien, Quellen
 
 ## v0.5 3D-Geländelabor
 WebGL-Ansicht mit 65², 129² oder 193² Geländestützpunkten (max. 73.728 Dreiecke), Zoom, Orbit, Ausschnittwechsel, dynamischer Beleuchtung, Höhenüberhöhung, historischer Überblendung und sechs weiteren Texturen. DGM1 bleibt 1 m; Mesh-Auflösung hängt vom Ausschnitt ab. Bei 500 m oder kleiner werden höchstens vier der verifizierten 20-cm-Ausgabekacheln verwendet, jeweils in eine 1024²-Textur zusammengesetzt. Größere Ansichten verwenden ein 2048²-Mosaik. Historische Textur ist das 1000²-WMS-Bild, nicht die ursprüngliche historische Landschaft. Keine Gebäude- oder Vegetationsmodelle, kein LAZ, kein vollständiger Offline-Atlas. Browser-/GPU-Praxistest erforderlich. Keine externe Bibliothek oder Anmeldung.
+
+
+## v0.6 – Regionalatlas Ende
+60 km² (10 × 6 km), EPSG:25832 BBOX 384000,5694000,394000,5700000. Kirchende, Westende, Ostende, Gedern (auch Witten), Ahlenberg. Rechteckiger Forschungsrahmen, keine historische Grenze. Regionale WMS-Karten, Zoom, Vergleich, Ortsnavigation, separate lokale Fundstellen, Profil und CSV. DGM-Übersicht 5 m als Mittel aus 1-m-WCS-Zellen (15 2-km-Blöcke, Fallback 1-km-Teilblöcke); Build prüft CRS, Bounds, Raster, Abdeckung, Hashes. Bei Datenabruf-Fehler bleibt der WMS-Atlas verfügbar. Pilotgebiet und 3D bleiben unverändert. LAZ und regionaler 1-m-3D-Atlas folgen separat. Ortskoordinaten: https://mapcarta.com/de/18189924 ; https://mapcarta.com/de/18059236 ; https://mapcarta.com/de/17966750 ; https://www.british1.co.uk/maps/germany/nordrhein-westfalen/ennepe-ruhr-kreis/Ahlenberg-Ennepe-Ruhr-Kreis-Germany-map.html .

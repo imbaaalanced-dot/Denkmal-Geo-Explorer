@@ -25,12 +25,14 @@ jobs:
           node --check /tmp/explorer.js
           node --check terrain3d.js
           node --check viewer3d.js
+          node --check region.js
+          python -m py_compile scripts/build_region.py
           node --test tests/*.test.cjs
       - uses: actions/configure-pages@v5
       - name: Prepare site
         run: |
           mkdir -p site
-          cp index.html 3d.html sw.js terrain.js terrain3d.js viewer3d.js site/
+          cp index.html 3d.html region.html sw.js terrain.js terrain3d.js viewer3d.js region.js site/
           touch site/.nojekyll
       - uses: actions/setup-python@v5
         with:
@@ -80,6 +82,16 @@ jobs:
         run: python scripts/download_wms.py --out data/wms --pixels 1000
       - name: Validate and build 3D textures
         run: python scripts/build_textures.py
+      - name: Cache regional terrain
+        id: region-cache
+        uses: actions/cache@v4
+        with:
+          path: site/region
+          key: ende-region-v1-${{ hashFiles('scripts/build_region.py') }}
+      - name: Build regional elevation overview
+        if: steps.region-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: python scripts/build_region.py
       - name: Install browser smoke-test runner
         run: |
           npm install --no-save playwright
