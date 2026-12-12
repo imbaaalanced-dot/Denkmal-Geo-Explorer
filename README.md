@@ -1,4 +1,4 @@
-# Denkmal Geo Explorer v0.3
+# Denkmal Geo Explorer v0.4
 
 Mobile-first Forschungsatlas für Kirchende/Westende in Herdecke. Eigenständiges Projekt, nicht Denkmal TD.
 
@@ -41,3 +41,12 @@ Wischvergleich, Strecken- und Polygonflächenmessung in UTM, Kategorien, Quellen
 - Der Pages-Build übernimmt die validierten vier GeoTIFFs, prüft deren Hashes, Georeferenzierung und Abdeckung. Bei abgelaufenem Artefakt erneuter WCS-Abruf. Keine unbestätigten historischen Fundstellen.
 - Offline-App-Shell und begrenzte WMS-Zwischenspeicherung; das DGM1 benötigt aktuell Netzwerk beim Laden. Kein vollständiger Offline-Atlas. Keine automatische Wegsuche; Höhenwerte bilden das Gelände ohne Gebäude und Vegetation ab.
 - Tests: `node --test tests/*.test.cjs`.
+
+
+## v0.4 Archäologisches Relief
+- Gaussian residual (vereinfachtes lokales Reliefmodell, nicht das vollständige LRM-Verfahren): sigma 5 und 15 m; negative Abweichungen blau, positive braun; Anzeigebereiche ±1/±2 m.
+- Mehrdirektionale Schummerung: RMS aus acht Beleuchtungsrichtungen, Sonnenhöhe 35°.
+- Approximierter Sky View Factor: 16 Richtungen, neun Abstände 1–30 m. Fehlende Randnachbarschaft maskiert; keine Extrapolation.
+- Forschungsansichten Hohlwege, Pingen, Steinbrüche, historische Wege. Geländeform allein belegt keine historische Nutzung.
+- Zoom bis 62,5 m Kartenbreite; Luftbild-Detailmodus fordert bis 2048 px bzw. 0,1 m Ausgabepixel an. Separate WMS-Pipeline erstellt 16 georeferenzierte 500-m-Kacheln mit 0,2 m Ausgabepixeln. Native örtliche DOP10/20-Quellauflösung und Bildflugdatum bleiben ungeprüft. Keine vollständige Offline-Integration der Kacheln.
+- Reliefprodukte werden aus amtlichen DGM1-Werten reproduzierbar gebaut; Metadaten, Hashes und synthetische Tests im Pages-Build. Geobasis NRW als Quelle.
