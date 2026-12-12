@@ -89,7 +89,7 @@ jobs:
           path: site/region
           key: ende-region-v1-${{ hashFiles('scripts/build_region.py') }}
       - name: Build regional elevation overview
-        if: steps.region-cache.outputs.cache-hit != 'true'
+        if: steps.region-cache.outputs.cache-hit != 'true' || hashFiles('site/region/manifest.json') == ''
         continue-on-error: true
         run: python scripts/build_region.py
       - name: Install browser smoke-test runner
@@ -103,6 +103,7 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/3d.html >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
+          node tests/region-smoke.cjs
       - name: Upload browser screenshot
         if: always()
         uses: actions/upload-artifact@v4

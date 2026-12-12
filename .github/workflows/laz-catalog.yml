@@ -1,0 +1,22 @@
+name: Catalog regional LiDAR sources
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/catalog_laz.py
+      - .github/workflows/laz-catalog.yml
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/catalog_laz.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ende-laz-catalog
+          path: data/laz-catalog/
+          if-no-files-found: warn
